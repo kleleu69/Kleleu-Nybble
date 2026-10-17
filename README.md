@@ -67,6 +67,12 @@ Choose a gait (0, 100+, 200+ or 1), then a direction (CH, PREV, PLAY or VOL+). A
    - Save with `s`.
    - Test with `ksit`, `kup`, `kwkF`.
 
+### This cat's saved values
+
+- **Joint offsets** (in the board's EEPROM): j0 +10, j1 +10, j8 −5, j9 −10, j10 +15, j11 +10, j12 +20, j13 +30, j14 −30, j15 −35, all others 0. Re-enter these with `c<joint> <offset>` and `s` if the EEPROM is ever reset.
+- These include the change between the old firmware and OpenCat 2.0. The new `middleShift` adds ±10° on the thighs and ±30° on the shins.
+- **If uploads hang** (COM6 sends only `0x00` and avrdude never syncs), the board is in a watchdog reset loop. Unplug USB *and* the battery for about 5 s, then retry.
+
 ## Serial commands
 
 | Command | Action |
