@@ -57,6 +57,7 @@
 #define WANDER
 #define WANDER_AUTOSTART  //start wandering by itself 5 s after boot
 // #define WANDER_SLEEP_MS 600000UL  //sleep timeout in ms (default 10 minutes)
+#define GAIT_SPAN_PERCENT 130  //widen gait strides (100 = original Petoi gaits)
 
 // you can also activate the following modes (they will disable the gyro to save programming space)
 // allowed combinations: RANDOM_MIND + ULTRASONIC, RANDOM_MIND, ULTRASONIC, VOICE, CAMERA

@@ -18,7 +18,11 @@ decode_results results;
 #define K11 "up"  //neutral stand posture
 #define K12 "R"   //right
 
+#ifdef WANDER
+#define K20 "f"  //toggle follow mode (keeps a target ~30 cm ahead)
+#else
 #define K20 "p"  //pause motion and shut off all servos
+#endif
 #define K21 "B"  //backward
 #define K22 "c"  //calibration mode with IMU turned off
 

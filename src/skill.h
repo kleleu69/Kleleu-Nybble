@@ -327,6 +327,10 @@ public:
       // info();
       if (lr == 'R' || (lr == 'X' || lr != 'L') && random(100) % 2)
         mirror();
+#ifdef GAIT_SPAN_PERCENT
+      if (period > 1)
+        amplifyGait();
+#endif
       frame = 0;
       transform(dutyAngles + frame * frameSize, angleDataRatio, transformSpeed, firstMotionJoint);
       // #ifdef NYBBLE
@@ -335,6 +339,22 @@ public:
       // #endif
     }
   }
+
+#ifdef GAIT_SPAN_PERCENT
+  // Widen the stride: scale every joint's swing around its mean over the gait cycle.
+  void amplifyGait() {
+    for (byte col = 0; col < frameSize; col++) {
+      int sum = 0;
+      for (int k = 0; k < period; k++)
+        sum += dutyAngles[k * frameSize + col];
+      int mean = sum / period;
+      for (int k = 0; k < period; k++) {
+        int v = mean + (long)(dutyAngles[k * frameSize + col] - mean) * GAIT_SPAN_PERCENT / 100;
+        dutyAngles[k * frameSize + col] = constrain(v, -128, 127);
+      }
+    }
+  }
+#endif
 
   void mirror() {
     expectedRollPitch[0] = -expectedRollPitch[0];
