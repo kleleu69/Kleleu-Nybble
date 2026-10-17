@@ -34,6 +34,25 @@ NyBoard V0_x also has no battery-voltage detection.
 - `w` (serial) or **IR key 9** toggles wandering on/off. Turning it off makes the cat stand (`up`).
 - Tunable values are at the top of `src/wander.h` and in `OpenCat.ino`: `WANDER_CLEAR_CM`, `WANDER_STOP_CM`, `WANDER_SLEEP_MS`, and the pins.
 
+## IR remote keys ("Car MP3" 21-key remote)
+
+| Key | Action | | Key | Action |
+|---|---|---|---|---|
+| CH− | rest, servos off | | 0 | gait: step in place |
+| CH | forward | | 100+ | gait: crawl |
+| CH+ | gyro off (no effect here) | | 200+ | gait: walk |
+| ⏮ PREV | turn left | | 1 | gait: trot |
+| ⏭ NEXT | stand up | | 2 | sit |
+| ⏯ PLAY | turn right | | 3 | stretch (front legs out, rear up) |
+| − VOL− | pause, servos off | | 4 | say hi |
+| + VOL+ | backward | | 5 | push-ups |
+| EQ | calibration pose | | 6 | pee (stands on 3 legs) |
+| | | | 7 | wash face |
+| | | | 8 | butt up |
+| | | | 9 | **wander on/off** |
+
+Choose a gait (0, 100+, 200+ or 1), then a direction (CH, PREV, PLAY or VOL+). Any key stops wandering and wakes the cat.
+
 ## Build and upload
 
 1. In the Arduino IDE, install the NyBoard board package. Select **NyBoard (ATmega328P, 20 MHz)** and the FTDI COM port. Set the power jumper as Petoi's guide describes.
