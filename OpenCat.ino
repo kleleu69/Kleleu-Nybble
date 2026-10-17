@@ -98,7 +98,12 @@ void setup() {
   //#if I2CDEV_IMPLEMENTATION == I2CDEV_ARDUINO_WIRE
   Wire.begin();
   //  TWBR = 24; // 400kHz I2C clock (200kHz if CPU is 8MHz)
+#if defined NyBoard_V0_1 || defined NyBoard_V0_2
+  TWBR = 24;  // ~312 kHz at 20 MHz, as in the original Nybble firmware. 500 kHz hangs the V0_x I2C EEPROM
+  Wire.setWireTimeout(25000, true);  // never hang on a stuck I2C bus (a watchdog reset loops the old bootloader)
+#else
   Wire.setClock(500000L);
+#endif
   //#elif I2CDEV_IMPLEMENTATION == I2CDEV_BUILTIN_FASTWIRE
   //  Fastwire::setup(400, true);
   //#endif
